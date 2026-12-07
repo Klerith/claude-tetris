@@ -19,6 +19,55 @@
   --toggle-bg: #22223a;
   --toggle-border: #3a3a5a;
   --toggle-text: #aaa;
+  --hs-new: #ffd54f;
+  --hs-btn-bg: #2a2a3a;
+  --hs-btn-border: #3a3a5a;
+  --hs-btn-text: #aaa;
+  --input-bg: #1a1a25;
+  --input-border: #3a3a5a;
+  --pause-btn-bg: #7aa2f7;
+  --pause-btn-text: #0f0f17;
+  --pause-btn-hover: #9bbdff;
+  --select-bg: #22223a;
+  --select-border: #3a3a5a;
+  --select-text: #e0e0e0;
+}
+
+/* ---- Skin themes ---- */
+body.skin-neon {
+  --bg: #000;
+  --canvas-bg: #050508;
+  --border: #0ff3;
+  --grid-line: #0f0f1a;
+}
+
+body.skin-neon .game-title {
+  color: #0ff;
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+}
+
+body.skin-pastel {
+  --bg: #f8e8f8;
+  --text: #3a2a3a;
+  --canvas-bg: #f0dff0;
+  --border: #d4b0d4;
+  --grid-line: #e8d0e8;
+  --label: #9070a0;
+  --controls-text: #706070;
+  --kbd-bg: #ecdcec;
+  --kbd-border: #c8a0c8;
+  --kbd-text: #5a3a5a;
+  --overlay-bg: rgba(230, 200, 230, 0.85);
+  --toggle-bg: #ecdcec;
+  --toggle-border: #c8a0c8;
+  --toggle-text: #5a3a5a;
+}
+
+body.skin-pixel {
+  --bg: #1a1a1a;
+  --canvas-bg: #111;
+  --border: #444;
+  --grid-line: #222;
 }
 
 body.light-mode {
@@ -36,6 +85,18 @@ body.light-mode {
   --toggle-bg: #dcdcf0;
   --toggle-border: #9090b8;
   --toggle-text: #3a3a6a;
+  --hs-new: #b8860b;
+  --hs-btn-bg: #dcdcf0;
+  --hs-btn-border: #9090b8;
+  --hs-btn-text: #3a3a6a;
+  --input-bg: #e4e4f0;
+  --input-border: #9090b8;
+  --pause-btn-bg: #5a82d7;
+  --pause-btn-text: #ffffff;
+  --pause-btn-hover: #7aa2f7;
+  --select-bg: #dcdcf0;
+  --select-border: #9090b8;
+  --select-text: #1a1a2e;
 }
 
 body {
@@ -84,6 +145,34 @@ body {
 
 .theme-toggle .toggle-icon {
   font-size: 15px;
+}
+
+#skin-select {
+  position: absolute;
+  top: 0;
+  right: 90px;
+  background: var(--toggle-bg);
+  border: 1px solid var(--toggle-border);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--toggle-text);
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+#skin-select:hover {
+  border-color: #7aa2f7;
+  color: #7aa2f7;
+}
+
+#skin-select:focus {
+  outline: none;
+  border-color: #7aa2f7;
 }
 
 .game-title {
@@ -233,4 +322,217 @@ kbd {
 
 #restart-btn:hover {
   background: #9bbdff;
+}
+
+/* ---- Highscores ---- */
+#highscores-section {
+  gap: 8px;
+}
+
+#highscores-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#highscores-list li {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  color: var(--controls-text);
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  transition: color 0.25s;
+}
+
+#highscores-list li .hs-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 80px;
+}
+
+#highscores-list li .hs-score {
+  flex-shrink: 0;
+  color: #7aa2f7;
+}
+
+#highscores-list li.highscore--new {
+  color: var(--hs-new);
+  font-weight: 700;
+  outline: 1px solid var(--hs-new);
+}
+
+#highscores-list li.highscore--new .hs-score {
+  color: var(--hs-new);
+}
+
+.hs-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hs-stat-label {
+  font-size: 10px;
+  color: var(--label);
+  letter-spacing: 0.5px;
+  transition: color 0.25s;
+}
+
+.hs-stat-value {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: #7aa2f7;
+}
+
+#reset-scores-btn {
+  background: var(--hs-btn-bg);
+  border: 1px solid var(--hs-btn-border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--hs-btn-text);
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  align-self: flex-start;
+}
+
+#reset-scores-btn:hover {
+  border-color: #e57373;
+  color: #e57373;
+}
+
+/* ---- Save score form (overlay) ---- */
+#save-score-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.save-score-hint {
+  font-size: 12px;
+  color: var(--hs-new);
+  letter-spacing: 1px;
+}
+
+#player-name {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--text);
+  text-align: center;
+  width: 160px;
+  outline: none;
+  transition: border-color 0.15s, background 0.25s, color 0.25s;
+}
+
+#player-name:focus {
+  border-color: #7aa2f7;
+}
+
+#save-score-btn {
+  background: var(--hs-new);
+  color: #0f0f17;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: opacity 0.15s;
+}
+
+#save-score-btn:hover {
+  opacity: 0.85;
+}
+
+/* ---- Pause menu ---- */
+.overlay-pause-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #7aa2f7;
+  margin-bottom: 4px;
+}
+
+#pause-menu button {
+  margin-top: 4px;
+  background: var(--pause-btn-bg);
+  color: var(--pause-btn-text);
+  border: none;
+  border-radius: 6px;
+  padding: 10px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  width: 180px;
+  transition: background 0.15s;
+}
+
+#pause-menu button:hover {
+  background: var(--pause-btn-hover);
+}
+
+.pause-level-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+#start-level-select {
+  background: var(--select-bg);
+  color: var(--select-text);
+  border: 1px solid var(--select-border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.pause-controls {
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--canvas-bg);
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.pause-controls ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pause-controls li {
+  font-size: 12px;
+  color: var(--controls-text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.25s;
+}
+
+.pause-controls.hidden {
+  display: none;
 }
