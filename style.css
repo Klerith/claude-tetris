@@ -21,6 +21,43 @@
   --toggle-text: #aaa;
 }
 
+/* ---- Skin themes ---- */
+body.skin-neon {
+  --bg: #000;
+  --canvas-bg: #050508;
+  --border: #0ff3;
+  --grid-line: #0f0f1a;
+}
+
+body.skin-neon .game-title {
+  color: #0ff;
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+}
+
+body.skin-pastel {
+  --bg: #f8e8f8;
+  --text: #3a2a3a;
+  --canvas-bg: #f0dff0;
+  --border: #d4b0d4;
+  --grid-line: #e8d0e8;
+  --label: #9070a0;
+  --controls-text: #706070;
+  --kbd-bg: #ecdcec;
+  --kbd-border: #c8a0c8;
+  --kbd-text: #5a3a5a;
+  --overlay-bg: rgba(230, 200, 230, 0.85);
+  --toggle-bg: #ecdcec;
+  --toggle-border: #c8a0c8;
+  --toggle-text: #5a3a5a;
+}
+
+body.skin-pixel {
+  --bg: #1a1a1a;
+  --canvas-bg: #111;
+  --border: #444;
+  --grid-line: #222;
+}
+
 body.light-mode {
   --bg: #f0f0f8;
   --text: #1a1a2e;
@@ -84,6 +121,34 @@ body {
 
 .theme-toggle .toggle-icon {
   font-size: 15px;
+}
+
+#skin-select {
+  position: absolute;
+  top: 0;
+  right: 90px;
+  background: var(--toggle-bg);
+  border: 1px solid var(--toggle-border);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--toggle-text);
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+#skin-select:hover {
+  border-color: #7aa2f7;
+  color: #7aa2f7;
+}
+
+#skin-select:focus {
+  outline: none;
+  border-color: #7aa2f7;
 }
 
 .game-title {
