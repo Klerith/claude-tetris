@@ -45,6 +45,20 @@
             <li><kbd>P</kbd> pausa</li>
           </ul>
         </div>
+
+        <div class="panel-section" id="highscores-section">
+          <span class="label">RECORDS</span>
+          <ol id="highscores-list"></ol>
+          <div class="hs-stats">
+            <span class="hs-stat-label">Mejor combo:</span>
+            <span class="hs-stat-value" id="best-combo">0</span>
+          </div>
+          <div class="hs-stats">
+            <span class="hs-stat-label">Líneas max:</span>
+            <span class="hs-stat-value" id="best-lines">0</span>
+          </div>
+          <button id="reset-scores-btn">Reset records</button>
+        </div>
       </aside>
     </div>
 
@@ -52,6 +66,11 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="save-score-form" style="display:none">
+          <p class="save-score-hint">¡Entraste al top 5!</p>
+          <input id="player-name" type="text" placeholder="Tu nombre" maxlength="12" autocomplete="off" />
+          <button id="save-score-btn">Guardar</button>
+        </div>
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
